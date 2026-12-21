@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Assignment04_OOP
+{
+    public class PriorityInternationalShipment : InternationalShipment
+    {
+        public PriorityInternationalShipment(string trackingCode, string description, decimal weight,
+                                             decimal deliveryFee, DeliveryAddress destination,
+                                             string destinationCountry, decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination, destinationCountry, customsFee)
+        {
+        }
+
+        public sealed override void GenerateCustomsReport()
+        {
+            Console.WriteLine($"[Priority] Fast-track customs report for {TrackingCode} -> {DestinationCountry}");
+        }
+    }
+}
